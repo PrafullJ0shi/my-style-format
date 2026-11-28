@@ -1,0 +1,22 @@
+# My Style Format: Makefile pattern with a build stamp.
+# Copy next to your programs, set NAME, COURSE and PROGRAMS, then run `make`.
+# The stamp is the build date, time and git commit. It is compiled in with -D, so it is
+# printed at the top of every run and a copied file cannot show the right one.
+
+NAME     = Your Name
+COURSE   = CODE-123
+PROGRAMS = 01_first 02_second
+
+CC     = gcc
+STAMP := $(shell date '+%d-%m-%Y %H:%M:%S %Z') commit $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
+CFLAGS = -Wall -Wextra -DMSF_NAME='"$(NAME)"' -DMSF_COURSE='"$(COURSE)"' -DBUILD_STAMP='"$(STAMP)"'
+
+all: $(PROGRAMS)
+
+%: %.c identity.h
+	$(CC) $(CFLAGS) $< -o $@
+
+clean:
+	rm -f $(PROGRAMS)
+
+.PHONY: all clean
