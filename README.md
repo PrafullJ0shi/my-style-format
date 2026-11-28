@@ -12,7 +12,7 @@ worked example in [`examples/pss-bca-s114`](examples/pss-bca-s114), and the whol
 command.
 
 ```
-make all          # about 3 seconds on a laptop: DOCX + PDF in examples/pss-bca-s114/build/
+make all          # first run about 10 s (creates .venv), then about 3 s: DOCX + PDF in examples/pss-bca-s114/build/
 ```
 
 ## What it gives you
