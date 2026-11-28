@@ -1,0 +1,19 @@
+# Private handwriting styles and personal files never go in this repo
+styles/
+*.glyphs.json
+glyphs.json
+*.jpg
+*.jpeg
+*.heic
+# Caches and build output
+.msf-cache/
+__pycache__/
+*.pyc
+.venv/
+work/
+build-work/
+*.mp4
+!examples/**/keep.mp4
+# Compiled programs
+*.o
+*.out
