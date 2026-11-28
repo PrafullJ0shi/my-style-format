@@ -285,3 +285,43 @@ def convert_to_pdf(docx_path, out_dir):
     if r.returncode != 0 or not pdf.exists():
         raise SystemExit("LibreOffice conversion failed (is 'soffice' installed?)\n" + r.stdout + r.stderr)
     return pdf
+
+
+def add_bookmark(paragraph, name, bid):
+    """Wrap the paragraph's runs in a bookmark so a PAGEREF field can find the page."""
+    start = OxmlElement("w:bookmarkStart")
+    start.set(qn("w:id"), str(bid))
+    start.set(qn("w:name"), name)
+    end = OxmlElement("w:bookmarkEnd")
+    end.set(qn("w:id"), str(bid))
+    p = paragraph._p
+    first_run = p.find(qn("w:r"))
+    if first_run is not None:
+        first_run.addprevious(start)
+    else:
+        p.append(start)
+    p.append(end)
+
+
+def add_pageref(paragraph, bookmark, cached="1", font=FONT, size=11, bold=False):
+    """A PAGEREF field. Word and LibreOffice recompute it, so the index needs no second layout pass."""
+    def run_with(child):
+        r = paragraph.add_run()
+        r._r.append(child)
+        set_run_font(r, font, size, bold=bold, color=INK)
+        return r
+    b = OxmlElement("w:fldChar")
+    b.set(qn("w:fldCharType"), "begin")
+    run_with(b)
+    ins = OxmlElement("w:instrText")
+    ins.set(qn("xml:space"), "preserve")
+    ins.text = f" PAGEREF {bookmark} \\h "
+    run_with(ins)
+    sep = OxmlElement("w:fldChar")
+    sep.set(qn("w:fldCharType"), "separate")
+    run_with(sep)
+    r = paragraph.add_run(str(cached))
+    set_run_font(r, font, size, bold=bold, color=INK)
+    e = OxmlElement("w:fldChar")
+    e.set(qn("w:fldCharType"), "end")
+    run_with(e)
