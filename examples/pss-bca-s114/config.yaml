@@ -1,0 +1,303 @@
+# My Style Format: worked example (the real BCA-S114 practical file).
+# Personal identifiers are placeholders. The handwriting is pre-rendered in handwriting/.
+# Opt-in features: watermark and student signature are OFF. The architecture page is ON.
+student:
+  name: Prafull Joshi
+  signature: false         # opt-in: set true to draw the student's signature in the handwriting style
+course:
+  title: Problem Solving Skills - I
+  code: BCA-S114
+  short: S114
+document:
+  title: PRACTICAL FILE
+  file_title: Practical File - Problem Solving Skills - I (BCA-S114) - Prafull Joshi
+  output_dir: build
+  output_name: Prafull_Joshi_BCA-S114_Practical_File
+cover:
+  school: Your School Name
+  university: YOUR UNIVERSITY NAME
+  session: 2026-2027
+  logo: null
+  submitted_by:
+    heading: 'Submitted by:'
+    lines:
+    - Name- Prafull Joshi
+    - Course- Bachelor of Computer Applications (BCA)
+    - Class - BCA 1 section- X
+    - Year/Sem- 1
+    - Enrollment number- XXXXXXXXXXXX
+    - University roll number- XXXXXXXXXX
+    - Class roll number- 00
+    signature_label: 'Signature of student:'
+    signature_image: null
+  submitted_to:
+    heading: 'Submitted to:'
+    lines:
+    - Teacher Name
+    - Assistant professor,
+    - Department
+    signature_label: 'Signature of teacher:'
+repo:
+  url: https://github.com/PrafullJ0shi/pss-practical-bca-s114
+  commit: a9f00d0
+  commit_date: 28-11-2026, 15:06 IST
+  commit_message: Pass build stamp with -D in Makefile, run_all.sh uses make, update README
+  other_commits:
+  - label: Screenshots commit
+    hash: cbf8dab
+    date: 28-11-2026, 15:14 IST
+video:
+  url: https://youtu.be/SV4uP0U3h-o
+  caption: I compile and run all 10 programs on my Linux terminal (2 min 45 s).
+integrity:
+  prefix: PJ
+  extra_files:
+  - pj.h
+  course_short: S114
+paths:
+  src: src
+  screenshots: screenshots
+  handwriting: handwriting
+handwriting:
+  mode: auto
+  aims: true
+  keep_glyphs: 02356789hinuD:&!/=*
+  force_glyph:
+  - pj
+  splits:
+    multiplication:
+    - mul
+    - tiplication
+  workers: auto
+  code_from: '#include <stdio.h>'
+  picks: null
+terminal:
+  user: prafull
+  host: linux
+  timezone: Asia/Kolkata
+  font: DejaVu Sans Mono 19
+  clone: true
+  show_uname: false
+  title_card:
+  - Problem Solving Skills - I (BCA-S114)
+  - Practical Outputs
+  - Prafull Joshi
+  intro:
+  - ls
+  - git log --oneline
+  - date
+  outro:
+  - ls
+  - git log --oneline -3
+  - date
+architecture:
+  enabled: true
+  title: How I did it
+watermark: false
+programs:
+- num: 1
+  unit: I
+  title: Check Even or Odd Number
+  source: 01_even_odd.c
+  handwritten: true
+  scenario: A utility company wants to classify customer IDs as even or odd. Write a program to determine whether
+    a given number is even or odd.
+  aim: To write a C program that reads a customer ID and reports whether it is even or odd.
+  algorithm:
+  - Start.
+  - Read the customer ID as an integer.
+  - Find the remainder when the ID is divided by 2.
+  - If the remainder is 0, print that the ID is even.
+  - Otherwise, print that the ID is odd.
+  - Stop.
+  result: The program correctly classifies customer IDs as even or odd.
+  runs:
+  - - '1042'
+  - - '317'
+- num: 2
+  unit: I
+  title: Find the Largest of Two Numbers
+  source: 02_largest_two.c
+  handwritten: true
+  scenario: A school needs to identify the higher score between two students. Develop a program to find the larger
+    number.
+  aim: To write a C program that reads two students' scores and prints the higher score.
+  algorithm:
+  - Start.
+  - Read the scores of student 1 and student 2.
+  - If score 1 is greater than score 2, print score 1 as the higher score.
+  - Else if score 2 is greater than score 1, print score 2 as the higher score.
+  - Otherwise, print that both students have the same score.
+  - Stop.
+  result: The program correctly identifies the higher of two scores, and reports a tie when the scores are equal.
+  runs:
+  - - '86'
+    - '91'
+  - - '75'
+    - '75'
+- num: 3
+  unit: I
+  title: Check Whether a Number is Positive, Negative, or Zero
+  source: 03_pos_neg_zero.c
+  handwritten: true
+  scenario: A temperature monitoring system records daily values. Write a program to classify a number as positive,
+    negative, or zero.
+  aim: To write a C program that classifies a recorded temperature as positive, negative, or zero.
+  algorithm:
+  - Start.
+  - Read the temperature as a real number.
+  - If the temperature is greater than 0, print that it is positive.
+  - Else if the temperature is less than 0, print that it is negative.
+  - Otherwise, print that it is zero.
+  - Stop.
+  result: The program correctly classifies a temperature reading as positive, negative, or zero.
+  runs:
+  - - '28.4'
+  - - '-3.5'
+- num: 4
+  unit: I
+  title: Calculate Sum of Digits
+  source: 04_sum_of_digits.c
+  handwritten: false
+  scenario: A banking system needs to verify numeric codes by summing their digits. Write a program to calculate
+    the sum of digits of a given number.
+  aim: To write a C program that computes the sum of digits of a bank code, taking the absolute value if the code
+    is negative.
+  algorithm:
+  - Start.
+  - Read the bank code.
+  - If the code is negative, use its absolute value for the calculation.
+  - Set sum to 0.
+  - 'While the number is greater than 0: add the last digit (number modulo 10) to sum, then divide the number by
+    10.'
+  - Print the sum together with the original code.
+  - Stop.
+  result: The program correctly computes the sum of digits of a bank code, including when the code is negative.
+  runs:
+  - - '4072'
+  - - '-5809'
+- num: 5
+  unit: II
+  title: Generate Multiplication Table
+  source: 05_multiplication_table.c
+  handwritten: false
+  scenario: A learning application displays multiplication tables for students. Develop a program to generate the
+    multiplication table of a given number.
+  aim: To write a C program that prints the multiplication table of a given number from 1 to 10.
+  algorithm:
+  - Start.
+  - Read the number.
+  - For i from 1 to 10, print the product of the number and i.
+  - Stop.
+  result: The program correctly displays the multiplication table of the entered number from 1 to 10.
+  runs:
+  - - '7'
+- num: 6
+  unit: II
+  title: Calculate Factorial of a Number
+  source: 06_factorial.c
+  handwritten: true
+  scenario: A mathematics application requires factorial calculations. Write a program to compute the factorial
+    of a given number.
+  aim: To write a C program that computes the factorial of a non-negative integer using unsigned long long, and
+    rejects a negative input.
+  algorithm:
+  - Start.
+  - Read the integer n.
+  - If n is negative, print that factorial is not defined and stop.
+  - Set fact to 1.
+  - For i from 1 to n, multiply fact by i.
+  - Print the factorial.
+  - Stop.
+  result: The program correctly computes the factorial of a non-negative integer and rejects negative input.
+  runs:
+  - - '6'
+  - - '-3'
+- num: 7
+  unit: II
+  title: Reverse a Number
+  source: 07_reverse_number.c
+  handwritten: false
+  scenario: A coding challenge platform requires reversing a number entered by the user. Develop a program to display
+    the reversed number.
+  aim: To write a C program that reads an integer and prints its reverse.
+  algorithm:
+  - Start.
+  - Read the number and remember its sign.
+  - Work with the absolute value of the number.
+  - Set reversed to 0.
+  - 'While the number is greater than 0: take the last digit, append it to reversed (reversed times 10 plus the
+    digit), then divide the number by 10.'
+  - Restore the original sign if the number was negative.
+  - Print the reversed number.
+  - Stop.
+  result: The program correctly reverses the digits of the entered number.
+  runs:
+  - - '1234'
+  - - '1200'
+- num: 8
+  unit: II
+  title: Check Palindrome Number
+  source: 08_palindrome.c
+  handwritten: false
+  scenario: A security system validates numeric IDs that read the same forward and backward. Write a program to
+    check whether a number is a palindrome.
+  aim: To write a C program that checks whether a numeric ID is a palindrome.
+  algorithm:
+  - Start.
+  - Read the numeric ID.
+  - If the ID is negative, it is not a palindrome (because of the minus sign).
+  - Otherwise, reverse the digits of the ID.
+  - If the original ID equals the reversed value, print that it is a palindrome; otherwise, print that it is not.
+  - Stop.
+  result: The program correctly identifies whether a numeric ID is a palindrome.
+  runs:
+  - - '12321'
+  - - '1234'
+- num: 9
+  unit: II
+  title: Find the Largest Element in an Array
+  source: 09_largest_array.c
+  handwritten: false
+  scenario: A teacher wants to identify the highest mark from a list of student scores. Develop a program to find
+    the largest element in an array.
+  aim: To write a C program that reads n marks into an array and finds the largest mark.
+  algorithm:
+  - Start.
+  - Read the number of students, n.
+  - Read n marks into an array.
+  - Set largest to the first mark.
+  - For each remaining mark, if it is greater than largest, update largest.
+  - Print the highest mark.
+  - Stop.
+  result: The program correctly finds the largest mark in the list of scores.
+  runs:
+  - - '5'
+    - '67'
+    - '84'
+    - '91'
+    - '73'
+    - '88'
+- num: 10
+  unit: II
+  title: Calculate Sum of Array Elements
+  source: 10_sum_array.c
+  handwritten: false
+  scenario: A survey system stores responses in an array. Write a program to calculate the total sum of all elements.
+  aim: To write a C program that reads n survey responses into an array and prints their sum.
+  algorithm:
+  - Start.
+  - Read the number of responses, n.
+  - Read n responses into an array.
+  - Set sum to 0.
+  - Add each element of the array to sum.
+  - Print the sum.
+  - Stop.
+  result: The program correctly calculates the sum of all survey responses stored in the array.
+  runs:
+  - - '5'
+    - '4'
+    - '5'
+    - '3'
+    - '4'
+    - '5'
