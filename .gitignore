@@ -17,3 +17,5 @@ build-work/
 # Compiled programs
 *.o
 *.out
+examples/*/build/
+capture/
